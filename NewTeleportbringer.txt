@@ -1,0 +1,224 @@
+--// Services
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+--// GUI
+local gui = Instance.new("ScreenGui", game.CoreGui)
+gui.Name = "Teleporter_GUI"
+gui.ResetOnSpawn = false
+
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0, 240, 0, 450)
+frame.Position = UDim2.new(0, 30, 0, 100)
+frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+
+-- Toggle Button (Top-Left Corner)
+local toggleButton = Instance.new("TextButton")
+toggleButton.Parent = gui
+toggleButton.Size = UDim2.new(0, 100, 0, 30)
+toggleButton.Position = UDim2.new(0, 10, 0, 10)
+toggleButton.Text = "Toggle UI"
+toggleButton.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+toggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+toggleButton.BorderSizePixel = 0
+toggleButton.AutoButtonColor = true
+
+-- Show/hide logic
+local isVisible = true
+toggleButton.MouseButton1Click:Connect(function()
+	isVisible = not isVisible
+	frame.Visible = isVisible
+end)
+
+-- Rainbow Border
+local stroke = Instance.new("UIStroke", frame)
+stroke.Thickness = 2
+stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+
+local uiCorner = Instance.new("UICorner", frame)
+uiCorner.CornerRadius = UDim.new(0, 10)
+
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1, 0, 0, 30)
+title.BackgroundTransparency = 1
+title.Text = "🗺️ Teleporter"
+title.Font = Enum.Font.GothamBold
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextSize = 16
+
+local tpVoidButton = Instance.new("TextButton", frame)
+tpVoidButton.Size = UDim2.new(0, 200, 0, 40)
+tpVoidButton.Position = UDim2.new(0.5, -100, 0, 0) -- Top of the frame, just under the title
+tpVoidButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+tpVoidButton.TextColor3 = Color3.new(1, 1, 1)
+tpVoidButton.Text = "TP to Void"
+tpVoidButton.Font = Enum.Font.Gotham
+tpVoidButton.TextSize = 14
+
+local voidCorner = Instance.new("UICorner", tpVoidButton)
+voidCorner.CornerRadius = UDim.new(0, 6)
+
+tpVoidButton.MouseButton1Click:Connect(function()
+	pcall(function()
+		local char = LocalPlayer.Character
+		if char and char:FindFirstChild("HumanoidRootPart") then
+			local hrp = char.HumanoidRootPart
+			local yUnderground = -400 -- underground depth
+
+			-- Create a huge invisible floor underground
+			local platform = Instance.new("Part")
+			platform.Size = Vector3.new(1000, 10, 1000)
+			platform.Position = Vector3.new(hrp.Position.X, yUnderground - 5, hrp.Position.Z)
+			platform.Anchored = true
+			platform.Transparency = 1 -- make it invisible
+			platform.CanCollide = true
+			platform.Name = "UndergroundPlatform"
+			platform.Parent = workspace
+
+			-- Teleport the player slightly above the underground floor
+			hrp.CFrame = CFrame.new(hrp.Position.X, yUnderground + 5, hrp.Position.Z)
+		end
+	end)
+end)
+
+
+local tpButton = Instance.new("TextButton", frame)
+tpButton.Size = UDim2.new(0, 200, 0, 40)
+tpButton.Position = UDim2.new(0.5, -100, 0, 40)
+tpButton.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+tpButton.Text = "TP to Mountain"
+tpButton.Font = Enum.Font.Gotham
+tpButton.TextColor3 = Color3.new(1, 1, 1)
+tpButton.TextSize = 14
+
+local tpCorner = Instance.new("UICorner", tpButton)
+tpCorner.CornerRadius = UDim.new(0, 6)
+
+tpButton.MouseButton1Click:Connect(function()
+	pcall(function()
+		local char = LocalPlayer.Character
+		if char and char:FindFirstChild("HumanoidRootPart") then
+			char.HumanoidRootPart.CFrame = CFrame.new(-30.5, 652.5, -350.0)
+		end
+	end)
+end)
+
+local deathCounterButton = Instance.new("TextButton", frame)
+deathCounterButton.Size = UDim2.new(0, 200, 0, 40)
+deathCounterButton.Position = UDim2.new(0.5, -100, 0, 90)
+deathCounterButton.BackgroundColor3 = Color3.fromRGB(255, 85, 85)
+deathCounterButton.Text = "TP to Death Counter"
+deathCounterButton.Font = Enum.Font.Gotham
+deathCounterButton.TextColor3 = Color3.new(1, 1, 1)
+deathCounterButton.TextSize = 14
+
+local dcCorner = Instance.new("UICorner", deathCounterButton)
+dcCorner.CornerRadius = UDim.new(0, 6)
+
+deathCounterButton.MouseButton1Click:Connect(function()
+	pcall(function()
+		local char = LocalPlayer.Character
+		if char and char:FindFirstChild("HumanoidRootPart") then
+			char.HumanoidRootPart.CFrame = CFrame.new(-63.2, 29.3, 20354.4)
+		end
+	end)
+end)
+
+local baseplateButton = Instance.new("TextButton", frame)
+baseplateButton.Size = UDim2.new(0, 200, 0, 40)
+baseplateButton.Position = UDim2.new(0.5, -100, 0, 140)
+baseplateButton.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
+baseplateButton.Text = "TP to Baseplate Safe zone 1"
+baseplateButton.Font = Enum.Font.Gotham
+baseplateButton.TextColor3 = Color3.new(1, 1, 1)
+baseplateButton.TextSize = 14
+
+local bpCorner = Instance.new("UICorner", baseplateButton)
+bpCorner.CornerRadius = UDim.new(0, 6)
+
+baseplateButton.MouseButton1Click:Connect(function()
+	pcall(function()
+		local char = LocalPlayer.Character
+		if char and char:FindFirstChild("HumanoidRootPart") then
+			char.HumanoidRootPart.CFrame = CFrame.new(992.0, 19.9, 22952.0)
+		end
+	end)
+end)
+
+local middleMapButton = Instance.new("TextButton", frame)
+middleMapButton.Size = UDim2.new(0, 200, 0, 40)
+middleMapButton.Position = UDim2.new(0.5, -100, 0, 190)
+middleMapButton.BackgroundColor3 = Color3.fromRGB(140, 200, 255)
+middleMapButton.Text = "TP to Middle of the Map"
+middleMapButton.Font = Enum.Font.Gotham
+middleMapButton.TextColor3 = Color3.new(1, 1, 1)
+middleMapButton.TextSize = 14
+
+local midCorner = Instance.new("UICorner", middleMapButton)
+midCorner.CornerRadius = UDim.new(0, 6)
+
+middleMapButton.MouseButton1Click:Connect(function()
+	pcall(function()
+		local char = LocalPlayer.Character
+		if char and char:FindFirstChild("HumanoidRootPart") then
+			char.HumanoidRootPart.CFrame = CFrame.new(144.3, 440.8, 36.2)
+		end
+	end)
+end)
+
+-- TP to Atomic Place
+local atomicButton = Instance.new("TextButton")
+atomicButton.Size = UDim2.new(0, 200, 0, 40)
+atomicButton.Position = UDim2.new(0.5, -100, 0, 240)
+atomicButton.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+atomicButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+atomicButton.Text = "TP to Atomic Place"
+atomicButton.Parent = frame
+
+atomicButton.MouseButton1Click:Connect(function()
+	pcall(function()
+		local char = game.Players.LocalPlayer.Character
+		if char and char:FindFirstChild("HumanoidRootPart") then
+			char:MoveTo(Vector3.new(1064.8, 131.4, 23007.2))
+		end
+	end)
+end)
+
+-- Tp to Hallway
+local hallwayButton = Instance.new("TextButton")
+hallwayButton.Parent = frame
+hallwayButton.Size = UDim2.new(0, 200, 0, 40)
+hallwayButton.Position = UDim2.new(0.5, -100, 0, 290)
+hallwayButton.Text = "Tp to Hallway"
+
+hallwayButton.MouseButton1Click:Connect(function()
+	pcall(function()
+		game.Players.LocalPlayer.Character:MoveTo(Vector3.new(290.2, 439.5, 368.3))
+	end)
+end)
+
+-- Tp to Hallway 2
+local hallway2Button = Instance.new("TextButton")
+hallway2Button.Parent = frame
+hallway2Button.Size = UDim2.new(0, 200, 0, 40)
+hallway2Button.Position = UDim2.new(0.5, -100, 0, 340)
+hallway2Button.Text = "Tp to Hallway 2"
+
+hallway2Button.MouseButton1Click:Connect(function()
+	pcall(function()
+		game.Players.LocalPlayer.Character:MoveTo(Vector3.new(12.0, 439.5, -304.9))
+	end)
+end)
+
+-- Animate Rainbow Border
+task.spawn(function()
+	while true do
+		for hue = 0, 1, 0.01 do
+			stroke.Color = Color3.fromHSV(hue, 1, 1)
+			task.wait(0.03)
+		end
+	end
+end)
